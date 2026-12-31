@@ -1,0 +1,10 @@
+=== leanchecker -v Periods.All ===
+replaying Periods.All
+=== leanchecker -v Periods.Square ===
+replaying Periods.Square
+=== leanchecker -v Periods.Example ===
+replaying Periods.Example
+=== leanchecker -v Periods.Offset ===
+replaying Periods.Offset
+=== leanchecker -v Periods.ScoreSum ===
+replaying Periods.ScoreSum

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Coinciding Gauss Periods Modulo a Prime for Five, Six, and Seven Periods",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-31",
+    "description": "Resolves Gauss's Analysis residuorum section 251 existence question for e=5,6,7 with explicit prime pairs (17859631,535788931), (1121443,47100607), and (23899,95597) verified by direct coset enumeration and Lean 4.37.1 module mode, and proves an unconditional length-four q^4=1 mod n extension-field collision theorem with index divisibilities (strict prime-field Part 2 infinitude remains open).",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "Gauss periods",
+      "period index",
+      "cyclotomic fields",
+      "finite fields",
+      "Lean 4",
+      "Lucas primality"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/gauss-periods-coincidences/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "time_utc": "2026-12-30T14:58:41.255935+00:00",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "lean_sha256": "c7da4c1b7adf0834e19aff92bf06da80172405a93f54964b4abbe820366a96de",
+  "leanchecker_sha256": "126e8d474af2ce45618018dbdac36cfe1bbd6cb40727a816c48650ad547ccd00",
+  "module_mode": true,
+  "option_a_modules": [
+    "Periods.Run",
+    "Periods.Rows5",
+    "Periods.Rows6",
+    "Periods.Rows7",
+    "Periods.Rows5Part0",
+    "Periods.Rows5Part1",
+    "Periods.Rows5Part2",
+    "Periods.Rows5Part3",
+    "Periods.Rows5Part4",
+    "Periods.Rows5Part5",
+    "Periods.Rows5Part6",
+    "Periods.Rows5Part7",
+    "Periods.Rows5Part8",
+    "Periods.Rows5Part9",
+    "Periods.Rows5Part10",
+    "Periods.Rows5Part11",
+    "Periods.Rows5Part12",
+    "Periods.Rows5Part13",
+    "Periods.Rows5Part14",
+    "Periods.Rows5Part15",
+    "Periods.Rows5Part16",
+    "Periods.Rows5Part17",
+    "Periods.Rows5Part18"
+  ],
+  "mathlib_shared_cache": "shared-readonly-mathlib-v4.37.1-cache",
+  "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "warning_as_error": true,
+  "project": "Q11-II11-Part1-plus-aux",
+  "roots": [
+    "Periods.All",
+    "Periods.Square",
+    "Periods.Example",
+    "Periods.Offset",
+    "Periods.ScoreSum"
+  ],
+  "source_sha256": {
+    "Periods.All": "ff2690cb3137662ed8e47c76488cf283fd608ea42a2e7ef8667b1560078ee463",
+    "Periods.Append": "3870f11e4160d87816c902d6ea227c7fec2ed61f5091c353cbea2706e72c4d03",
+    "Periods.Example": "1460bcc9f331d3d1bef093124fb9b11760bece74b685379589e59a6f8213bd12",
+    "Periods.Finish": "49c94e7b1ef32f9aff8812ecb23627b8f3e001a80caf59bda1be10ad4bf71b4f",
+    "Periods.Instances": "c704ba9a34faa0588defb5dcc3d0b96d6206e652d7af89ce54b64cd12197eeee",
+    "Periods.Join": "d4304dc190d70f7d4d91e832884ad6b75b68cd88c3ba887e4d313c03a1fafce6",
+    "Periods.Offset": "0ba5af99a197f15e564083c1e42a67721812351504cfe45956e6c46a68df858a",
+    "Periods.Orders": "819c0c72997e8c55a3a3614ab9fd414cd281b9ceec7184bb0482fac6127eee3e",
+    "Periods.Rows5": "837d35625cc4b7ac34074212b96aa5731c9e864c6ca0330ab4010cbfdf303138",
+    "Periods.Rows5Part0": "f186c437ea8be28b06f5fef64635b3e6080eb19a463b1451998afa8f795e36b9",
+    "Periods.Rows5Part1": "7acafe063f64eb34b1476ccf3ceceab2e10ca11b4d764e19e5ae1fe20278aa8a",
+    "Periods.Rows5Part10": "b3aa018b7ca58a8a3761d918f238c08a8928de4b4f31f650fcd257659e43d9a4",
+    "Periods.Rows5Part11": "56b9ba95fffa54d9fdc8494bf6166687170b93942df0dd18e1d1d24dad5c4afc",
+    "Periods.Rows5Part12": "a6c67f7599aa8cdbac9280de1040f249912596922367a8677962fa215ffe4bed",
+    "Periods.Rows5Part13": "0769cde55340c61fff808a353ba7bd11fd909e74ee3351f2abbfd5f2ee32db3d",
+    "Periods.Rows5Part14": "90dd135ec695d96143cc9db5d7ff40fb3605abe259bfa1e930c6e8789c395ec4",
+    "Periods.Rows5Part15": "143986743bfec7c996b30804704dec4729d4f3cef3866091db2c2d00c89adf6c",
+    "Periods.Rows5Part16": "f92f1e95c84e3a01574af66c4fcba1ff7f787d7fe1eb2ba938e46b93614a4357",
+    "Periods.Rows5Part17": "5bbb3c74b2f4b2af9f220cfc8e8861c271d56504798c225306c36464e0cd222e",
+    "Periods.Rows5Part18": "2fe1a3c231c8fff5f0ece57cb98e72a56114377195f7522473a431abe6c28945",
+    "Periods.Rows5Part2": "c173b4c2d059e989e486b3e1bedf353ed8a4657f1b442a878f2fb075a334897f",
+    "Periods.Rows5Part3": "94ce552b20cd47520ba875000260a0fee5c641a1145e284e97cf41a756ae4c72",
+    "Periods.Rows5Part4": "2e727b8aedb8ee4c0fb45a90562fcdd2c8b41d368662c7a78f0cd7487adcca68",
+    "Periods.Rows5Part5": "88275d732cf82f4a73730383030be62e3bca1502f4fbad278704e10bc27e469e",
+    "Periods.Rows5Part6": "ba02e42a224d587269404c158db43590553b73c62cb26b5b619498be0122b322",
+    "Periods.Rows5Part7": "e7f56b05eca50639dd14eb50129eb75f595f1ed0e51634583d0f3179ca2fa429",
+    "Periods.Rows5Part8": "651f38b55d09e2e65de0b8c7fdbb29304175bda7844d7bc41154ca7ee2b631b2",
+    "Periods.Rows5Part9": "3dd92661939140858ffa16996fe7f3df5ff8d468daf23ca1448f1e6ffc8fe060",
+    "Periods.Rows6": "1be2e6c4babed5fc414ec11f065c2bcd686eb5aae96638f379c11a94059286eb",
+    "Periods.Rows7": "48f3148e8ef41ca806c61e00c4ba13883c07183cf55f1fb994ac8f894db3bdc0",
+    "Periods.Run": "e6fc354bf1f4feb71e8a20bf442a2fc8f2234f665d7b8489aafbb81099cb4726",
+    "Periods.Score": "4452454f3c8a9fe854c63794743f9f005f9588b119b2c4b217a2251d4c925212",
+    "Periods.ScoreSum": "b81e0647c26525d3406430d6de7f3b9e73719f8fada1725469483e9a2adcf452",
+    "Periods.Square": "45cee9e9f373ebb257fe873369608e9362e69d5245f8f04c7cd7fc646d41c7e0",
+    "Periods.Table5": "1b02a607b4624ab1dac6d7f4b08ca04c01806fb52ba58671298eea33752b6a91",
+    "Periods.Table6": "c37f8f26cdaa05a4190fa9e90b55b0a9ab9b8731332a1e52abb9fb2f5a25e551",
+    "Periods.Table7": "d744681edff4f77a2e1bcaf01d8eabd81434f8447d02955f2e450ef7d760e745"
+  },
+  "audit_sha256": "9e84c85905557c22f182d709716ab51284a98e9538fbfa9d41b80926cafcc6b4",
+  "build_sh_sha256": "b4a22ff479bd3cfb1d20534234804da205889b235d8fa32fb99b6e7dddbbdaa2",
+  "audit_log_sha256": "e60cfec7220e79c2f67449ca1d98caf1e6933101f1af6bf784a25ccd7f30fcee",
+  "leanchecker_log_sha256": "8c0f3e310e07a2cfc84bea3e95519a3803f46b9d54ba45c75c8ef5d1470853e1",
+  "build_size": "11M",
+  "module_count": 37,
+  "theorem_count": 56,
+  "axioms": {
+    "Periods.hop_small": [
+      "propext"
+    ],
+    "Periods.chain_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Periods.run_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Piece.unpack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Piece.join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.hop_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.chain_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.cast_tally": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Piece.collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Piece.append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.residue_cast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pow_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.prime_cases": [
+      "propext"
+    ],
+    "Periods.prime_and_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pn5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pp5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.generator5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.root5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pn6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pp6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.generator6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.root6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pn7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.pp7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.generator7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.root7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.exhibit5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.exhibit6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.exhibit7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Rows5.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Rows6.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Rows7.table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.partOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.block_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.block_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.not_opposite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.block_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.two_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.four_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.example_generator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.example_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.two_pair_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Offset.separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Offset.safe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Offset.drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Offset.dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Offset.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.score_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.single_mark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.first_digit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.positive_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Periods.Score.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Stock Lean v4.37.1 module-mode port of all 32 Part 1 modules of B11/checks/full1 (Periods.All, 36 declarations verifying e=5,6,7 prime-field colliding Gauss periods including Lucas primality and multiplicative orders) plus auxiliary Part 2 modules Periods.Square (5), Periods.Example (4), Periods.Offset (5), and Periods.Score/ScoreSum (6). Replayed by leanchecker -v on all 5 roots. Analytic estimates and curve arguments for the q^4=1 mod n length-four relaxation remain outside Lean, and strict prime-field Part 2 infinitude remains open."
+}

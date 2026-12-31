@@ -1,0 +1,420 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Coinciding Gauss Periods Modulo a Prime for Five, Six, and Seven Periods},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Explicit coinciding Gauss periods for e=5,6,7 and length-four extension-field collisions},
+  pdfkeywords={Gauss periods, period index, cyclotomic fields, finite fields, Lucas primality}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Coinciding Gauss Periods]{Coinciding Gauss Periods Modulo a Prime for Five, Six, and Seven Periods}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{31 December 2026}
+\subjclass[2020]{11T22, 11L05, 11R18, 11Y40}
+\keywords{Gauss periods, period index, cyclotomic fields, finite fields, Lucas primality}
+
+\begin{document}
+
+\begin{abstract}
+Let $n$ and $p$ be odd primes with $p\equiv 1\pmod n$, let $e\mid (n-1)$ satisfy $3\le e < (n-1)/2$, let $g$ be a primitive root modulo $n$, and let $r\in\mathbb{F}_p^\times$ have order $n$.
+Following Gauss's remark in \S251 of \emph{Analysis residuorum} on primes $p$ dividing the period-elimination determinant, we exhibit explicit prime pairs $(n,p)$ admitting two distinct coinciding Gauss $e$-periods in $\mathbb{F}_p$ for all three small degrees $e=5,6,7$: $(17859631,535788931)$ for $e=5$, $(1121443,47100607)$ for $e=6$, and $(23899,95597)$ for $e=7$.
+All three triples, including primality of $n$ and $p$, primitivity of $g$, order of $r$, and exact period equality, are verified via Lucas primality certificates, independent direct coset enumeration, and a packed integer orbit evaluator.
+For the associated infinitude question (still open in its strict prime-field form $q\equiv 1\pmod n$), we prove an unconditional theorem for the $q^4\equiv 1\pmod n$ relaxation on periods of length four ($e=(n-1)/4$, for primes $n\ge 29$ with $n\equiv 1\pmod 4$): for the positive integer norm $V_n$ of a canonical length-four period difference (divided by $n$) and the positive Mahler measure $m(P)$ of $P(X,Y)=(X+X^{-1}-1)(Y+Y^{-1}-1)-1$, outside $O_\varepsilon(B^\varepsilon)$ conductors $n\le B$, primes $q$ with $q^4\equiv 1\pmod n$ account for $(m(P)/4+o_\varepsilon(1))n$ of $\log V_n$ (a $1-o_\varepsilon(1)$ share, since primes with $q^4\not\equiv 1\pmod n$ contribute only $O(n^{3/4}(\log n)^2)$) and produce two simultaneous collisions over $\mathbb{F}_q$ from roots in $\mathbb{F}_{q^4}$.
+For the period index $I(n,(n-1)/4)$, we further prove $V_n^3\mid I(n,(n-1)/4)^2$ for all primes $n\ge 29$ with $n\equiv 1\pmod 4$, and $V_n^2\mid I(n,(n-1)/4)$ for all such primes except $n=41$, with an explicit verification that $n=41$ is a genuine exception ($V_{41}=9$, $I(41,10)=2241$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In \S251 of the posthumously published manuscript \emph{Analysis residuorum}~\cite{Gauss1876}, Carl Friedrich Gauss determines the cyclotomic periods modulo a prime $p\equiv 1\pmod n$ by eliminating powers of a single period, remarks that the Cramer-rule denominators can be divisible by $p$, and sets that rare singular case aside (\emph{quoniam hic casus perraro occurrere potest, ei immorari nolumus}).
+For odd primes $n,p$ with $p\equiv 1\pmod n$, a divisor $e\mid(n-1)$ with $3\le e<(n-1)/2$, a primitive root $g\pmod n$, and an element $r\in\mathbb{F}_p^\times$ of order $n$, define the $e$ Gauss periods
+\begin{equation}\label{eq:period}
+  \eta_k = \sum_{j=0}^{f-1} r^{g^{ej+k}} \in \mathbb{F}_p
+  \qquad (0\le k < e,\quad f=(n-1)/e).
+\end{equation}
+Since the complex periods form an integral normal basis of the degree-$e$ subfield $K\subset\mathbb{Q}(\zeta_n)$ summing to $-1$, the transition determinant to $\{1,\eta_0,\ldots,\eta_0^{e-1}\}$ is $\pm I(n,e)$, where $I(n,e)=[\mathcal{O}_K:\mathbb{Z}[\eta_0]]$ is the period index.
+Because $|\operatorname{disc}(\mathbb{Z}[\eta_0])|=I(n,e)^2 n^{e-1}$ and $p\nmid n$, two distinct periods coincide in $\mathbb{F}_p$ if and only if $p\mid I(n,e)$.
+The upper restriction $e<(n-1)/2$ excludes no collisions, because at $e=n-1$ the periods are the distinct powers $r^{g^k}$ (since $r$ has order $n$) and at $e=(n-1)/2$ the periods $r^{g^k}+r^{-g^k}$ are likewise always pairwise distinct in $\mathbb{F}_p$.
+
+For $e\in\{2,3,4\}$, classical evaluations of the period discriminant (see, e.g.,~\cite{Evans1983,Lehmer1984,Brillhart1992}) rule out collisions modulo any prime $p\equiv 1\pmod n$: $I(n,2)=1$; for $e=3$ with $4n=L^2+27M^2$ one has $I(n,3)=|M|<\sqrt{4n/27}<n<p$; and for $e=4$ with $n=a^2+4b^2$ ($b>0$) one has $I(n,4)\in\{b^3/4, b(n-b^2)/4\}$, whose prime factors all lie below $n<p$.
+Normal-basis Gauss periods and their densities in finite fields have also been studied by von zur Gathen and Pappalardi~\cite{GathenPappalardi2001}.
+Motivated by Gauss's remark in \S251, two natural problems arise:
+\begin{enumerate}
+  \item Exhibit odd primes $n,p$ with $p\equiv 1\pmod n$ and two distinct coinciding Gauss $e$-periods in $\mathbb{F}_p$ for each of the first three nontrivial degrees $e=5$, $e=6$, and $e=7$.
+  \item Determine whether there are infinitely many triples $(n,e,p)$ with $p\equiv 1\pmod n$ and $3\le e<(n-1)/2$ for which two distinct $e$-periods coincide in $\mathbb{F}_p$ (either for fixed $e\ge 5$ or as $e$ varies).
+\end{enumerate}
+
+In Section~\ref{sec:part1} we settle Problem~(1) affirmatively for all three degrees $e=5,6,7$, and verify every arithmetic condition and period equality inside unmodified Lean~\texttt{v4.37.1}.
+In Section~\ref{sec:part2} we give a complete, self-contained proof of an unconditional theorem for the length-four ($e=(n-1)/4$) relaxation $q^4\equiv 1\pmod n$ of Problem~(2), together with exact index divisibilities and the unique exception $n=41$ among primes $n\ge 29$ with $n\equiv 1\pmod 4$.
+Section~\ref{sec:verify} summarizes the independent replays and formal verification artifacts. Problem~(2) in its strict prime-field form $q\equiv 1\pmod n$ remains open.
+
+\section{Explicit coinciding periods for \texorpdfstring{$e=5,6,7$}{e=5,6,7}}\label{sec:part1}
+
+\begin{theorem}[Explicit witnesses for $e=5,6,7$]\label{thm:part1}
+For each $e\in\{5,6,7\}$, there exist odd primes $n,p$ with $p\equiv 1\pmod n$, $e\mid(n-1)$, $3\le e<(n-1)/2$, a primitive root $g\in(\mathbb{Z}/n\mathbb{Z})^\times$, an element $r\in(\mathbb{Z}/p\mathbb{Z})^\times$ of order $n$, and indices $0\le i < j < e$ such that $\eta_i=\eta_j$ in $\mathbb{F}_p$.
+Explicit witnesses are given in Table~\ref{tab:witnesses}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Verified coinciding Gauss $e$-periods in $\mathbb{F}_p$ for $e=5,6,7$. Here $f=(n-1)/e$ and $(p-1)/n=30,42,4$ respectively. Each tabulated $r$ is a chosen element of exact multiplicative order $n$ in $\mathbb{F}_p^\times$; the common period values in the rightmost column come from the independent direct coset-enumeration replay, while the Lean orbit-tally certificates prove $\eta_i=\eta_j$.}\label{tab:witnesses}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$e$ & $n$ & $p$ & $f=(n-1)/e$ & $g$ & $r$ & $(i,j)\mapsto \eta_i=\eta_j$ \\
+\midrule
+$5$ & $17859631$ & $535788931$ & $3571926$ & $11$ & $2163962$ & $(2,3)\mapsto 291757342$ \\
+$6$ & $1121443$ & $47100607$ & $186907$ & $2$ & $27332479$ & $(3,4)\mapsto 8772455$ \\
+$7$ & $23899$ & $95597$ & $3414$ & $2$ & $16$ & $(0,2)\mapsto 75296$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Packed integer orbit evaluator for formal verification}
+Evaluating a sum of $f=3{,}571{,}926$ modular powers as a single monolithic kernel term is impractical; splitting the orbit into $2048$-step blocks keeps each kernel check compact.
+For fixed $p>0$, $g,e\in\mathbb{N}$, and gap $d=j-i$, define
+\[
+  \operatorname{hop}(p,g,k,x) = (\cdots((x^g\bmod p)^g\bmod p)\cdots)^g\bmod p \quad (k\text{ steps}),
+\]
+Let $\operatorname{hop}(p,g,e)^{[t]}(x)$ denote the $t$-fold iterate of the map $x\mapsto\operatorname{hop}(p,g,e,x)$, with the convention $\operatorname{hop}(p,g,e)^{[0]}(x)=x$, and set
+\[
+  \operatorname{price}(p,g,d,x) = x + p - \operatorname{hop}(p,g,d,x) \ge 0,
+\]
+\[
+  \operatorname{tally}(p,g,e,d,k,x) = \sum_{t=0}^{k-1}\operatorname{price}\bigl(p,g,d,\operatorname{hop}(p,g,e)^{[t]}(x)\bigr).
+\]
+Since $\operatorname{hop}(p,g,d,x)<p$ whenever $x<p$, the difference $\operatorname{price}(p,g,d,x)$ is a nonnegative natural number congruent modulo $p$ to $x-\operatorname{hop}(p,g,d,x)$.
+The integer evaluator $\operatorname{run}(p,g,e,d,k,x,s)$ iterates $k$ times, replacing $(x,s)$ by $(\operatorname{hop}(p,g,e,x),\, s+\operatorname{price}(p,g,d,x))$, and returns $x+p\cdot s$.
+Write $\operatorname{Piece}(p,g,e,d,k,x,y,s)$ for the statement
+\[
+  \operatorname{run}(p,g,e,d,k,x,0) = y + p\cdot s, \qquad x < p, \qquad y < p.
+\]
+
+\begin{lemma}[Soundness and composition]\label{lem:piece}
+Assume $p>0$.
+\begin{enumerate}
+  \item If $\operatorname{Piece}(p,g,e,d,k,x,y,s)$, then
+  \[
+    \operatorname{hop}(p,g,e)^{[k]}(x)=y
+    \quad\text{and}\quad
+    \operatorname{tally}(p,g,e,d,k,x)=s.
+  \]
+  \item If $\operatorname{Piece}(p,g,e,d,m,x,y,a)$ and $\operatorname{Piece}(p,g,e,d,m',y,z,b)$, then
+  \[
+    \operatorname{Piece}(p,g,e,d,m+m',x,z,a+b).
+  \]
+  \item Assume that $n,p$ are odd primes with $p\equiv 1\pmod n$, $e\mid(n-1)$, $f=(n-1)/e$, $g$ is a primitive root modulo $n$, $r\in\mathbb{F}_p^\times$ has order $n$, and $0\le i < i+d < e$. If $\operatorname{Piece}(p,g,e,d,f,x,y,s)$, $x\equiv r^{g^i}\pmod p$, and $p\mid s$, then $\eta_i=\eta_{i+d}$ in $\mathbb{F}_p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows by induction on $k$ giving $\operatorname{run}(p,g,e,d,k,x,s)=\operatorname{hop}(p,g,e)^{[k]}(x)+p(s+\operatorname{tally}(p,g,e,d,k,x))$, together with $y<p$ and $\operatorname{hop}(p,g,e)^{[k]}(x)<p$ (which holds for $k=0$ since $x<p$ and for $k\ge 1$ by modular reduction modulo $p>0$), uniquely determining the remainder and quotient upon division by $p$.
+Part~(2) follows by splitting $\sum_{t=0}^{m+m'-1}$ at $m$ and substituting $\operatorname{hop}(p,g,e)^{[m]}(x)=y$.
+For Part~(3), induction gives $\operatorname{hop}(p,g,k,x)\equiv x^{g^k}\pmod p$ and hence $\operatorname{hop}(p,g,e)^{[t]}(x)\equiv r^{g^{et+i}}\pmod p$.
+Reducing $\operatorname{price}(p,g,d,\operatorname{hop}(p,g,e)^{[t]}(x))$ modulo $p$ removes $+p$ and gives $r^{g^{et+i}}-r^{g^{et+i+d}}$; summing over $0\le t<f$ yields $s=\operatorname{tally}(p,g,e,d,f,x)\equiv \eta_i-\eta_{i+d}\pmod p$, which vanishes when $p\mid s$.
+\end{proof}
+
+\subsection{Certificate structure}
+For each witness in Table~\ref{tab:witnesses}, we split the orbit of exact length $f=(n-1)/e$ into blocks of length $2048$ (with one short final block), verify the starting congruence $x\equiv r^{g^i}\pmod p$ with gap $d=j-i$, and verify the closed-orbit return $y=x$ (forced by $g^{ef}=g^{n-1}\equiv 1\pmod n$):
+\begin{itemize}
+  \item $e=5$: gap $d=1$ ($i=2,j=3$), start/end $x=y=282{,}497{,}800\equiv 2{,}163{,}962^{11^2}\pmod{535{,}788{,}931}$, length $f=3{,}571{,}926 = 1744\cdot 2048 + 214$, split across $19$ \texttt{Init}-only kernel modules (\texttt{Rows5Part0}--\texttt{Rows5Part18}, ending with block \texttt{b1744} of length $214$) and joined in a binary tree as \texttt{Periods.Rows5.table} (in module \texttt{Periods.Table5}) to exact length $k=f=3{,}571{,}926$ and tally $s=1{,}913{,}349{,}422{,}026{,}928 = 3{,}571{,}088\cdot 535{,}788{,}931\equiv 0\pmod{535{,}788{,}931}$; the congruence $x\equiv r^{g^2}\pmod p$ and application of Lemma~\ref{lem:piece}(3) are proved in \texttt{Periods.exhibit5}.
+  \item $e=6$: gap $d=1$ ($i=3,j=4$), start/end $x=y=43{,}636{,}115\equiv 27{,}332{,}479^{2^3}\pmod{47{,}100{,}607}$, length $f=186{,}907 = 91\cdot 2048 + 539$, proved in \texttt{Periods.Rows6} and joined as \texttt{Periods.Rows6.table} (in module \texttt{Periods.Table6}) to exact length $k=f=186{,}907$ and tally $s=8{,}809{,}179{,}426{,}603 = 187{,}029\cdot 47{,}100{,}607\equiv 0\pmod{47{,}100{,}607}$; the congruence $x\equiv r^{g^3}\pmod p$ and application of Lemma~\ref{lem:piece}(3) are proved in \texttt{Periods.exhibit6}.
+  \item $e=7$: gap $d=2$ ($i=0,j=2$), start/end $x=y=16\equiv 16^{2^0}\pmod{95{,}597}$, length $f=3{,}414 = 2048 + 1366$, proved in \texttt{Periods.Rows7} and joined as \texttt{Periods.Rows7.table} (in module \texttt{Periods.Table7}) to exact length $k=f=3{,}414$ and tally $s=326{,}846{,}143 = 3{,}419\cdot 95{,}597\equiv 0\pmod{95{,}597}$; the congruence $x\equiv r^{g^0}\pmod p$ and application of Lemma~\ref{lem:piece}(3) are proved in \texttt{Periods.exhibit7}.
+\end{itemize}
+Primality of $n,p$ (together with primality of the auxiliary prime factors $89$, $569$, $6689$, and $26701$, discharged directly by kernel primality checks) and the multiplicative orders of $g\pmod n$ and $r\pmod p$ are proved in \texttt{Periods.Instances} via Lucas primality certificates and recursive binary modular exponentiation (\texttt{Periods.Orders}):
+\begin{align*}
+  23899-1 &= 2\cdot 3\cdot 7\cdot 569, & 95597-1 &= 2^2\cdot 23899, \\
+  1121443-1 &= 2\cdot 3\cdot 7\cdot 26701, & 47100607-1 &= 2\cdot 3\cdot 7\cdot 1121443, \\
+  17859631-1 &= 2\cdot 3\cdot 5\cdot 89\cdot 6689, & 535788931-1 &= 2\cdot 3\cdot 5\cdot 17859631,
+\end{align*}
+using primitive roots $2$, $2$, and $11$ for $n$ and $2$, $5$, and $10$ for $p$, respectively.
+Each tabulated $r$ is a chosen element of $\mathbb{F}_p^\times$ of exact order $n$ (for $e=7$, $r=2^4=16$; for $e=5,6$, any generator of the unique order-$n$ subgroup gives an equivalent period set up to permutation, and \texttt{Periods.Instances.root5/root6/root7} prove $\operatorname{ord}_p(r)=n$ directly).
+Combining these primality and order certificates, the joined closed-orbit tables of exact length $f$ and gap $d$, the starting congruences $x\equiv r^{g^i}\pmod p$, and Lemma~\ref{lem:piece}(3) establishes Theorem~\ref{thm:part1} as \texttt{Periods.partOne}.
+
+\section{Simultaneous length-four collisions for \texorpdfstring{$q^4\equiv 1\pmod n$}{q4 = 1 (mod n)}}\label{sec:part2}
+
+Let $n\ge 29$ be a prime with $n\equiv 1\pmod 4$, pick $h\in\mathbb{Z}$ with $h^2\equiv -1\pmod n$, and put $H=\{1,h,-1,-h\}\subset\mathbb{F}_n^\times$ and $e=(n-1)/4$.
+For a primitive $n$-th root of unity $z$, define the length-four period $S_j(z)=\sum_{a\in H} z^{aj}$.
+With $\zeta$ a complex primitive $n$-th root of unity, set
+\[
+  V_n = \frac{1}{n}\Bigl|\prod_{j\in\mathbb{F}_n^\times/H}\bigl(S_{2j}(\zeta)-S_{(1+h)j}(\zeta)\bigr)\Bigr|,
+\]
+and define the Laurent polynomial and its Mahler measure
+\[
+  P(X,Y) = (X+X^{-1}-1)(Y+Y^{-1}-1) - 1,
+  \qquad
+  m(P) = \int_{[0,1]^2} \log\bigl|P(e^{2\pi ix},e^{2\pi iy})\bigr|\,dx\,dy.
+\]
+
+\begin{theorem}[Length-four extension-field relaxation and index divisibility]\label{thm:square}
+For every prime $n\ge 29$ with $n\equiv 1\pmod 4$, the number $V_n$ is a positive integer coprime to $n$.
+One has $m(P)>0$, and as $q$ ranges over rational primes:
+\begin{equation}\label{eq:bad-q}
+  \sum_{q\mid V_n,\ q^4\not\equiv 1\pmod n} v_q(V_n)\log q \ll n^{3/4}(\log n)^2.
+\end{equation}
+For every $\varepsilon>0$, outside a set of at most $O_\varepsilon(Y^\varepsilon)$ such primes $n\le Y$,
+\begin{equation}\label{eq:good-q}
+  \sum_{q\mid V_n,\ q^4\equiv 1\pmod n} v_q(V_n)\log q = \bigl(m(P)/4 + o_\varepsilon(1)\bigr)n.
+\end{equation}
+At every prime $q$ counted in~\eqref{eq:good-q}, there exists a primitive $n$-th root $z\in\mathbb{F}_{q^4}$ such that all periods lie in $\mathbb{F}_q$ and satisfy the two simultaneous collisions $S_3(z)=S_1(z)$ and $S_2(z)=S_{1+h}(z)$ on four distinct cosets.
+In particular, infinitely many conductors $n$ admit length-four collisions for the relaxation $q^4\equiv 1\pmod n$.
+Furthermore, for the period index $I=I(n,(n-1)/4)$,
+\begin{equation}\label{eq:index-div}
+  V_n^3 \mid I^2, \qquad V_n^2 \mid I \quad (n\neq 41),
+\end{equation}
+and the exception $n=41$ is necessary ($V_{41}=9$, $I(41,10)=2241=3^3\cdot 83$).
+\end{theorem}
+
+The remainder of this section gives a complete proof of Theorem~\ref{thm:square}.
+Standard inputs used are the prime cyclotomic integral basis and ramification, Fermat's sum of two squares theorem, elementary properties of smooth projective curve models, the resultant determinant, Jensen's formula, Hadamard's inequality, and Dirichlet's divergence theorem for primes in a reduced residue class.
+Throughout, the exceptional set, cutoff exponent, and convergence rate may depend on $\varepsilon>0$.
+
+\subsection{The period identity and integrality}
+At any primitive $n$-th root $z$ and $j\in\mathbb{F}_n^\times$, set $X=z^j$, $Y=z^{hj}$, $u=X+X^{-1}$, and $v=Y+Y^{-1}$.
+Direct expansion of cubes (also formally verified in \texttt{Periods.Square}) yields
+\[
+  S_j = u+v,\qquad S_{(1+h)j} = uv,\qquad S_{2j} = u^2+v^2-4,
+\]
+and the factorization
+\begin{equation}\label{eq:cube-id}
+  S_{3j}-S_j = S_j\bigl(S_{2j}-S_{(1+h)j}\bigr).
+\end{equation}
+Moreover $S_j=(X+Y)(XY+1)/(XY)$ is nonzero in every residue characteristic other than $n$, and is a cyclotomic unit over $\mathbb{Z}$ because $1+\zeta^k$ has norm $1$ for $k\not\equiv 0\pmod n$.
+Multiplication by $1+h$ permutes the $H$-cosets and satisfies $(1+h)^2=2h$, so the norm defining $V_n$ equals $\frac{1}{n}\bigl|\prod_{j\in\mathbb{F}_n^\times/H} D_j\bigr|$ where $D_j=P(\zeta^j,\zeta^{hj})=S_{(1+h)j}(\zeta)-S_j(\zeta)$.
+The cosets of $1,3,2,1+h$ are pairwise distinct because their fourth powers $1,81,16,-4$ are distinct modulo every prime $n\ge 29$.
+
+The product over cosets is a rational algebraic integer by Galois invariance, and each factor $D_j$ is nonzero by irreducibility of $\Phi_n$.
+In the uniformizer $\zeta-1$, summing powers over $H$ kills all binomial coefficients through degree $3$ modulo $n$, while the degree-$4$ coefficient modulo $n$ equals $4j^4((1+h)^4-1)/24\not\equiv 0\pmod n$.
+Each of the $(n-1)/4$ factors therefore has $(\zeta-1)$-valuation $4$, matching the valuation $n-1$ of $n$; thus $V_n\in\mathbb{Z}_{>0}$ and $\gcd(V_n,n)=1$.
+For any prime $q\mid V_n$, reduction modulo a prime above $q$ gives a zero of some factor at a primitive $n$-th root $z$, and relabeling by a power yields $S_3(z)=S_1(z)$ and $S_2(z)=S_{1+h}(z)$ via~\eqref{eq:cube-id}.
+When $q^4\equiv 1\pmod n$, the Frobenius map $z\mapsto z^q$ permutes $H$, so $z\in\mathbb{F}_{q^4}$ and all periods $S_j(z)$ belong to $\mathbb{F}_q$.
+
+\subsection{Coprimality of pulled-back Laurent polynomials}
+For a nonzero integer pair $A=(a,b)$, set $M_A(X,Y)=(X^aY^b, X^{-b}Y^a)$ and $P_A=P\circ M_A$.
+Each map $M_A$ is finite and surjective on the complex torus $(\mathbb{C}^\times)^2$ because $\det M_A=a^2+b^2>0$, and right-angle rotations of $A$ leave $P_A$ unchanged.
+We claim that $P_A$ and $P_B$ are coprime as Laurent polynomials over $\mathbb{C}$ unless $A$ and $B$ are right-angle rotations of one another.
+
+First, $P$ is irreducible: clearing $Y^{-1}$ makes $P$ a quadratic in $Y$ with coprime coefficients $u-1$, $-u$, $u-1$ and discriminant $(2-u)(3u-2)$, which is non-square because $3X^2-2X+3$ has simple roots.
+Suppose $P_A$ and $P_B$ share a common component.
+On its smooth projective model, let $(U,V)$ and $(U',V')$ be the coordinate function pairs pulled back by $M_A$ and $M_B$; each maps onto the model of $P$ because $M_A,M_B$ are finite.
+At any point, the order vector of $(U,V)$ is either $(0,0)$ or lies on a coordinate axis: if $U$ has a zero or pole, then $V+V^{-1}-1=1/(U+U^{-1}-1)$, so $V$ takes a root $\alpha$ of $T^2-T+1=0$, and the order of $V-\alpha$ equals $|\operatorname{ord}(U)|$ by simplicity of $\alpha$.
+The same holds with variables interchanged and for $(U',V')$.
+
+Pick a zero of the nonconstant function $U$.
+The rational exponent matrix $M_B M_A^{-1}$ is a rotation times a dilation sending the nonzero order vector of $(U,V)$ to that of $(U',V')$, hence sending the first coordinate axis to a coordinate axis.
+After a right-angle rotation of $B$, we obtain $M_B M_A^{-1}=(l/k)I$ with positive integers $l,k$, so $U'^k=U^l$ and $V'^k=V^l$.
+At the chosen zero of $U$, taking a positive integral power preserves the order of departure from a nonzero value in characteristic zero, so $\operatorname{ord}(V'-V'(\text{pt}))=\operatorname{ord}(V-V(\text{pt}))$.
+Hence $|\operatorname{ord}(U')|=|\operatorname{ord}(U)|$, forcing $k=l$ and proving coprimality.
+
+\subsection{Bounding the unwanted primes}
+Fix $t\notin H$; we bound the total logarithmic weight of primes $q\neq n$ with $t\in\langle q\bmod n\rangle$.
+Put $L=\lceil n^{1/4}\rceil$.
+Among the $(L+1)^4>n$ quadruples $(a,b,c,d)\in[0,L]^4$, two give the same residue $a+hb-t(c+hd)\pmod n$.
+Subtracting them yields nonzero pairs $A=(a,b)$ and $B=(c,d)$ in $[-L,L]^2$ satisfying
+\[
+  a+hb \equiv t(c+hd) \pmod n.
+\]
+For sufficiently large $n$, neither pair maps to $0\pmod n$ (since then $n\mid (a^2+b^2)\le 2L^2<n$), and they cannot be right-angle rotations of one another because $t\notin H$.
+Clearing negative powers minimally in $P_A,P_B$ yields coprime integer polynomials $R(X,Y)$ and $S(X,Y)$ of degrees $O(L)$, each having eight signed monomials.
+Their $Y$-resultant is a nonzero integer polynomial $J(X)$ satisfying
+\begin{equation}\label{eq:J-norm}
+  \log\|J\|_1 = O\bigl(L\log(2L)\bigr)
+\end{equation}
+by the Sylvester determinant expansion.
+
+By Fermat's sum of two squares theorem, choose integers $m,l$ with $m^2+l^2=n$, $l\equiv hm\pmod n$, and $m\ge\sqrt{n/2}$; in particular $\gcd(m,l)=1$.
+Substitute $X=Z^m$, $Y=Z^l$ into $R,S$, shift exponents minimally to start at $0$, and adjust signs to obtain monic integer polynomials $A_0(Z),B_0(Z)$ with constant terms $\pm 1$ and degrees $r,s=O(L\sqrt{n})$ (the eight exponents in each are distinct already modulo $n$ because the two $H$-cosets differ and $m(a+hb),m(c+hd)\not\equiv 0\pmod n$).
+Let $G=\gcd(A_0,B_0)\in\mathbb{Z}[Z]$ be monic of degree $g$.
+We claim that, counting roots with multiplicity,
+\begin{equation}\label{eq:G-mahler}
+  m\sum_{G(\alpha)=0} \log^+|\alpha| \le \log\|J\|_1.
+\end{equation}
+To verify~\eqref{eq:G-mahler} without losing multiplicity factors, fix $x_0=\alpha^m\neq 0$ and work in local complex power series in $X-x_0$.
+For each root $\alpha$ of $G$ with $\alpha^m=x_0$, take the branch $Z(X)^m=X$ with $Z(x_0)=\alpha$; the corresponding values $Y=Z(X)^l$ have distinct reductions at $x_0$ because $\gcd(m,l)=1$.
+At each such series, $R$ and $S$ both vanish to at least the multiplicity of $\alpha$ in $G$ because $Z(X)-\alpha$ has order $1$.
+The number of such branches is bounded by $\max(\deg_Y R,\deg_Y S)$ and hence by the Sylvester dimension, because $R$ and $S$ cannot both vanish identically at $X=x_0$ by coprimality.
+Evaluating the $Y$-Sylvester columns along these series and completing to an invertible matrix over the local series ring via a unit Vandermonde minor shows that $\operatorname{ord}_{x_0}(J)$ is at least the sum of the multiplicities of all roots $\alpha$ of $G$ above $x_0$.
+Since $J\in\mathbb{Z}[X]$ is nonzero (leading coefficient modulus $\ge 1$), Jensen's formula gives~\eqref{eq:G-mahler}.
+
+Because $\Phi_n\nmid G$ (no factor $D_j$ vanishes), $|\Phi_n(\alpha)|\le n\max(1,|\alpha|)^{n-1}$ together with~\eqref{eq:J-norm} and~\eqref{eq:G-mahler} yields
+\begin{equation}\label{eq:res-G}
+  \log|\operatorname{Res}(G,\Phi_n)|
+  \le g\log n + (n-1)\sum_{G(\alpha)=0}\log^+|\alpha|
+  \ll n^{3/4}\log n.
+\end{equation}
+Next put $\Delta=\operatorname{Res}(A_0/G,B_0/G)\in\mathbb{Z}\setminus\{0\}$ (taking $\Delta=1$ if both quotients are constant).
+In the basis of monomials of degree below $r+s-g$, the columns
+\[
+  Z^i \ (0\le i<g), \qquad Z^i A_0 \ (0\le i<s-g), \qquad Z^i B_0 \ (0\le i<r-g)
+\]
+have determinant $\pm\Delta$, as follows by changing basis unimodularly to $Z^i$ ($0\le i<g$) followed by $Z^k G$ ($0\le k<r+s-2g$).
+Every column has Euclidean norm $1$ or $\sqrt{8}$, so Hadamard's inequality directly gives
+\begin{equation}\label{eq:res-Delta}
+  \log|\Delta| \le \frac{r+s-2g}{2}\log 8 \ll L\sqrt{n} \ll n^{3/4}.
+\end{equation}
+
+Now let $q\neq n$ be any prime with $t\in\langle q\bmod n\rangle$, and evaluate at all nontrivial $n$-th roots in an unramified splitting extension of $\mathbb{Q}_q$ with $v_q(q)=1$.
+By Frobenius invariance, $v_q(A_0(\zeta^k))=v_q(B_0(\zeta^k))$ at every primitive $n$-th root because the exponent multipliers differ by $t$, and the same holds for the quotients $A_0/G$ and $B_0/G$.
+Evaluating the Sylvester matrix of $A_0/G$ and $B_0/G$ simultaneously at all roots where their common valuation is positive (distinct after reduction, hence at most $\min(r-g,s-g)$ in number since both quotients are monic) and completing via a unit Vandermonde minor shows that each root contributes at least its common valuation to $v_q(\Delta)$.
+Adding back the $G$-valuations and accounting for the fourfold repetition of each $H$-coset among all $n-1$ primitive $n$-th roots gives
+\[
+  4v_q(V_n) \le v_q(\Delta) + v_q\bigl(\operatorname{Res}(G,\Phi_n)\bigr).
+\]
+Multiplying by $\log q$ and summing over all primes $q\neq n$ with $t\in\langle q\bmod n\rangle$ yields
+\[
+  4\sum_{q\mid V_n,\ t\in\langle q\bmod n\rangle} v_q(V_n)\log q
+  \le \log|\Delta| + \log|\operatorname{Res}(G,\Phi_n)|
+  \ll n^{3/4}\log n
+\]
+by~\eqref{eq:res-G} and~\eqref{eq:res-Delta}.
+Choosing one element $t\in\mathbb{F}_n^\times\setminus H$ of each odd prime order dividing $n-1$, plus one of order $8$ when $8\mid(n-1)$, uses at most $O(\log n)$ values of $t$ and covers every residue class $q\bmod n$ with $q^4\not\equiv 1\pmod n$.
+Summing over these choices proves~\eqref{eq:bad-q} (absorbing finitely many small $n$ into the implied constant).
+
+\subsection{Avoiding very small real values}
+Write $F(x,y)=P(e^{2\pi ix},e^{2\pi iy})$ on the real torus $\mathbb{R}^2/\mathbb{Z}^2$.
+With $u=2\cos(2\pi x)$ and $v=2\cos(2\pi y)$, the equation $F=0$ is $(u-1)(v-1)=1$.
+If both factors are positive, then $u=v=2$ (the isolated origin, where $F$ has a definite quadratic zero).
+Otherwise $u,v\le 2/3$ and $\nabla F$ cannot vanish, since simultaneous vanishing of $\sin(2\pi x)$ and $\sin(2\pi y)$ would force $u=v=-2$, which fails $(u-1)(v-1)=1$.
+Consequently, small sublevel sets $|F|\le\delta$ lie in an $O(\sqrt{\delta})$ disk around the origin together with an $O(\delta)$ neighborhood of finitely many compact smooth analytic graph arcs (interchanging axes where necessary; on each slightly extended graph patch the transverse partial derivative is bounded away from zero, so the mean value theorem converts $|F|\le\delta$ into a vertical error $O(\delta)$).
+In particular, the sublevel measure is $O(\delta)$.
+
+No such graph arc lies on a real algebraic curve.
+Indeed, on the smooth complex projective model of an irreducible polynomial curve containing a germ of $F=0$, the coordinates $x,y$ are meromorphic functions satisfying an exponential relation among the eight terms of $F$.
+Their exponents $2\pi i(ax+by)$ have pairwise nonconstant differences: a constant difference would place the arc on a rational line, projecting to a translated $1$-dimensional subtorus where $P$ vanishes identically, contradicting the irreducibility and $2$-dimensional support of $P$.
+Yet exponentials of meromorphic functions with pairwise nonconstant differences are linearly independent over the function field: dividing a shortest nontrivial relation by its last term and differentiating forces the logarithmic differential of each remaining nonzero coefficient to equal minus the differential of an exponent difference, impossible because a differential of a nonconstant meromorphic function has a pole of order at least $2$ whereas a logarithmic derivative has only simple poles.
+
+Fix $\varepsilon>0$ and a compact analytic arc $y=f(x)$ (slightly extended for endpoint errors).
+In a dyadic block $Y/2<n\le Y$, count rational mesh points $(i/n,j/n)$ within vertical distance $Y^{-C}$ of the arc.
+Choose $D$ so that $M=(D+1)(D+2)/2$ satisfies $\varepsilon M(M-1)/2>DM$, and split abscissas into intervals of length $Y^{-\varepsilon}$.
+In each interval, every $M\times M$ evaluation determinant of monomials of degree $\le D$ at the points must vanish: if nonzero, clearing row denominators gives modulus at least $Y^{-DM}$, whereas on the exact graph the divided-difference (alternation) expansion gives $O_D(Y^{-\varepsilon M(M-1)/2})$ and vertical perturbation costs $O_D(Y^{-C})$.
+Hence all points in one interval lie on a real polynomial $Q(x,y)$ of degree $\le D$ with unit coefficient norm.
+
+Because no such $Q$ vanishes identically on the arc, compactness of the unit sphere of coefficients and the arc yields a uniform maximum order $J\ge 1$ and a finite cover by product neighborhoods on which some derivative of $Q(x,f(x))$ of order $k\in[0,J]$ has absolute value bounded uniformly away from zero.
+For $k>0$ and small $\tau$, the sublevel set $|Q(x,f(x))|\le\tau$ on such a subinterval is covered by a bounded number of intervals of length $O(\tau^{1/k})$ (by divided differences, no $k+1$ sublevel points can be mutually separated by more than $C_k\tau^{1/k}$), while $k=0$ contributes no sublevel points.
+At the rational points in question $|Q(x,f(x))|=O_D(Y^{-C})$.
+Taking $C>\max(DM,2J)+2$, distinct rational abscissas with denominators $\le Y$ are separated by at least $Y^{-2}$, and the same separation distinguishes ordinates for fixed abscissa.
+Hence each of the $O(Y^\varepsilon)$ intervals contains $O_\varepsilon(1)$ points, yielding at most $O_\varepsilon(Y^\varepsilon)$ exceptional points per dyadic block.
+
+Applying this to all arcs and the reduced-denominator sample points $(j/n,hj/n)\bmod 1$ ($1\le j<n$, which distinguish conductors $n$ and stay distance $\ge 1/n$ from the origin) shows, after enlarging $C$ if needed and summing over dyadic blocks, that outside at most $O_\varepsilon(Y^\varepsilon)$ conductors $n\le Y$, every nonzero sample point satisfies $|F(j/n,hj/n)|\ge n^{-C}$.
+
+\subsection{Lattice averaging and positivity of $m(P)$}
+Including the origin, the $n$ points $(j/n,hj/n)\bmod 1$ form a square lattice of determinant $1/n$ with basis $(m,l)/n, (-l,m)/n$.
+Continuous functions on the torus therefore average to their integrals, and enlarging the sublevel sets by the cell diameter $O(n^{-1/2})$ bounds the sublevel sample fraction by $O(\delta+n^{-1/2})$.
+Off the $O_\varepsilon(Y^\varepsilon)$ exceptional conductors, truncating $\log|F|$ from below at $-T$ changes the sample average (without the origin) by $O(e^{-T}+n^{-1/2}C\log n)$ via integrating the sublevel bound from $T$ to $C\log n$, and changes the integral by $O(e^{-T})$.
+Letting $n\to\infty$ and then $T\to\infty$ gives
+\[
+  4\log(nV_n) = \sum_{j=1}^{n-1}\log|D_j| = nm(P) + o_\varepsilon(n).
+\]
+By Jensen's formula in $Y$, the inner integral is at least $\log|u-1|$ for almost every $x$, with strict inequality on a positive-length interval where $|u/(u-1)|>2$; since $X^2-X+1$ is cyclotomic, $\int_0^1\log|2\cos(2\pi x)-1|\,dx=0$, so $m(P)>0$.
+Subtracting~\eqref{eq:bad-q} establishes~\eqref{eq:good-q}.
+Taking $\varepsilon=1/2$, the reciprocal sum of exceptional primes converges whereas $\sum_{n\equiv 1\pmod 4} 1/n$ diverges by Dirichlet's theorem, yielding infinitely many conductors.
+
+\subsection{Index divisibility and the exception $n=41$}
+Put $K=\mathbb{Q}(\zeta)^H$ and $I=[\mathcal{O}_K:\mathbb{Z}[S_1]]$.
+The periods $S_j$ ($j\in\mathbb{F}_n^\times/H$) form an integral basis of $\mathcal{O}_K$, and for $q\neq n$ the field discriminant $\operatorname{disc}(K)$ is a $q$-unit because $\mathbb{Q}(\zeta)$ is unramified outside $n$.
+Hence $v_q(I)$ equals the sum of the $q$-valuations of all unordered period differences at a common place (normalized by $v_q(q)=1$).
+Consider the two families of unordered coset pairs
+\[
+  \{jH, 3jH\}, \qquad \{2jH, (1+h)jH\}
+\]
+as $j$ ranges over $\mathbb{F}_n^\times/H$.
+By~\eqref{eq:cube-id} and the unit property of $S_j$, each family contributes $v_q(V_n)$ when counted with multiplicity.
+A family of ratio $r$ repeats a pair only when $r^2\in H$, i.e., $r^8\equiv 1\pmod n$, with multiplicity $2$.
+For the second family, $((1+h)/2)^4=-1/4$ and $((1+h)/2)^8=1/16\not\equiv 1\pmod n$, so it never repeats.
+For the first family, $3^8-1=2^5\cdot 5\cdot 41$, so repetition occurs solely at $n=41$.
+An overlap between the two families requires $81\equiv -1/4$ or $81\equiv -4\pmod n$, impossible for $n\ge 29$ because $325=5^2\cdot 13$ and $85=5\cdot 17$.
+Thus the two families are disjoint, giving $V_n^2\mid I$ for $n\neq 41$ and $V_n^3\mid I^2$ universally (since $\gcd(V_n,n)=1$).
+
+At $n=41$ with $h=9$ (satisfying $9^2=81\equiv -1\pmod{41}$), order the ten cosets by representatives $1,2,3,4,6,7,8,11,12,16$.
+Using $1=-\sum S_j$, represent an $H$-invariant array $A$ on $\mathbb{Z}/41\mathbb{Z}$ by its row $(A(j)-A(0))_j$ at these ten representatives.
+Let $U_j$ be the indicator of $jH$, with cyclic convolution $(A*B)(k)=\sum_i A(i)B(k-i)$.
+The $10\times 10$ index matrix $M_I$ has rows $U_1^{*s}$ ($0\le s<10$, starting with the indicator of $0$), representing $1,S_1,\ldots,S_1^9$; the $10\times 10$ norm matrix $M_N$ has rows $U_j*(U_2-U_{10})$, representing multiplication by $S_2-S_{10}$ (since $1+h=10$).
+Their successive leading principal minors (replayed in exact integer arithmetic by \texttt{verify/check\_n41.py}) are
+\[
+\begin{array}{r|rrrrrrrrrr}
+ M_I & -1 & 1 & -1 & 1 & 3 & -37 & -271 & -654 & 3987 & 2241 \\
+ M_N & -1 & 4 & 4 & -7 & -6 & -10 & 53 & -60 & 291 & -369.
+\end{array}
+\]
+Thus $V_{41}=369/41=9$ and $I(41,10)=2241=3^3\cdot 83$, confirming that $V_{41}^2\nmid I(41,10)$ while $V_{41}^3\mid I(41,10)^2$ holds with equality at $3$.
+This completes the proof of Theorem~\ref{thm:square}.
+
+\begin{remark}[Strict prime-field Problem~(2) remains open]
+Theorem~\ref{thm:square} guarantees primes $q$ with $q^4\equiv 1\pmod n$, leaving orders $1$, $2$, and $4$ undistinguished; it does not isolate a positive lower bound for the prime-field share $q\equiv 1\pmod n$.
+For comparison, at $n=101,p=809,e=25,g=2,r=51$, two disjoint prime-field length-four collisions occur simultaneously ($\eta_0=\eta_{19}=309$ and $\eta_1=\eta_{13}=5$ in $\mathbb{F}_{809}$), formally verified in \texttt{Periods.Example}.
+Thus Problem~(2) in its original prime-field formulation remains open.
+\end{remark}
+
+\section{Independent replay and Lean 4.37.1 formalization}\label{sec:verify}
+
+\subsection{Direct coset enumeration and exact \texorpdfstring{$n=41$}{n=41} determinant replay}
+An independent pure-Python verifier enumerates all $n-1$ exponents $x\in\{1,\ldots,n-1\}$, partitions them directly into the $e$ multiplicative cosets, verifies that every coset has size $f$ and that $\sum_k\eta_k\equiv -1\pmod p$, computes the common period values in Table~\ref{tab:witnesses}, confirms exact prime factorizations of $n-1$ and $p-1$, checks the control $(n,e,p)=(31,5,311)$ (yielding the distinct period set $\{17,67,91,183,263\}$), and rejects eight negative-control mutations (single-field perturbations of the primes, primitive root, order-$n$ root, and collision indices).
+Running under both standard mode (\texttt{-B}) and optimized mode (\texttt{-B -O}, using explicit exceptions rather than \texttt{assert}) matched the archived output byte-for-byte.
+Separately, \texttt{verify/check\_n41.py} replays the exact $10\times 10$ cyclic-convolution index and norm matrices $M_I$ and $M_N$ defined in Section~\ref{sec:part2} for $n=41$ ($h=9$, $9^2\equiv -1\pmod{41}$) in exact rational arithmetic, confirming all ten leading principal minors of $M_I$ and $M_N$ against the table in Section~\ref{sec:part2}, $V_{41}=9$, and $I(41,10)=2241=3^3\cdot 83$.
+
+\subsection{Unmodified Lean~\texttt{v4.37.1} \texttt{module}-mode suite}
+All $32$ Part~1 modules of \texttt{Periods.All}, together with \texttt{Periods.Square} (verifying the algebraic identity~\eqref{eq:cube-id}) and \texttt{Periods.Example} (verifying the $n=101,p=809$ simultaneous collision example), were ported to stock Lean~\texttt{v4.37.1} \texttt{module} mode.
+Three additional auxiliary modules (\texttt{Periods.Offset}, \texttt{Periods.Score}, and \texttt{Periods.ScoreSum}) are retained in the archive for future work on the open prime-field problem and are not used in Theorems~\ref{thm:part1} or~\ref{thm:square} ($37$ modules and $56$ audited declarations in total).
+The build uses \texttt{-DwarningAsError=true}, with pure \texttt{Init}-only imports for the $23$ orbit-batch modules (\texttt{Run}, \texttt{Rows5Part0}--\texttt{18}, \texttt{Rows5}, \texttt{Rows6}, and \texttt{Rows7}) and Mathlib~\texttt{v4.37.1} for the remaining $14$ modules (\texttt{Join}, \texttt{Append}, \texttt{Orders}, \texttt{Instances}, \texttt{Finish}, \texttt{Table7}, \texttt{Table6}, \texttt{Table5}, \texttt{All}, \texttt{Square}, \texttt{Example}, \texttt{Offset}, \texttt{Score}, and \texttt{ScoreSum}).
+Every audited declaration depends only on standard axioms from \texttt{\{propext, Classical.choice, Quot.sound\}}, with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms.
+All five root modules (\texttt{All}, \texttt{Square}, \texttt{Example}, \texttt{Offset}, and \texttt{ScoreSum}) replay cleanly under \texttt{leanchecker -v}.
+The analytic estimates and algebraic-curve arguments of Theorem~\ref{thm:square} are proved in full in Section~\ref{sec:part2} rather than formalized in Lean.
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, witness discovery, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All three colliding period witnesses were verified both by independent direct coset enumeration and by the unmodified Lean~4 kernel (\texttt{v4.37.1}) and \texttt{leanchecker} strictly within the standard axioms, and the $n=41$ determinant matrices were independently replayed in exact arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Gauss1876}
+C.~F.~Gauss,
+\emph{Analysis residuorum}, \S\S250--252,
+in \emph{Werke}, vol.~II, K\"onigliche Gesellschaft der Wissenschaften, G\"ottingen, 1876.
+
+\bibitem{Evans1983}
+R.~J.~Evans,
+\emph{The octic period polynomial},
+Proc. Amer. Math. Soc. \textbf{87} (1983), no.~3, 389--393,
+\href{https://doi.org/10.1090/s0002-9939-1983-0684624-2}{doi:10.1090/s0002-9939-1983-0684624-2}.
+
+\bibitem{Lehmer1984}
+D.~H.~Lehmer and E.~Lehmer,
+\emph{The sextic period polynomial},
+Pacific J. Math. \textbf{111} (1984), no.~2, 341--355,
+\href{https://doi.org/10.2140/pjm.1984.111.341}{doi:10.2140/pjm.1984.111.341}.
+
+\bibitem{Brillhart1992}
+J.~Brillhart,
+\emph{Note on the discriminant of certain cyclotomic period polynomials},
+Pacific J. Math. \textbf{152} (1992), no.~1, 15--19,
+\href{https://doi.org/10.2140/pjm.1992.152.15}{doi:10.2140/pjm.1992.152.15}.
+
+\bibitem{GathenPappalardi2001}
+J.~von~zur~Gathen and F.~Pappalardi,
+\emph{Density estimates related to Gauss periods},
+in \emph{Cryptography and Computational Number Theory} (Singapore, 1999),
+Progr. Comput. Sci. Appl. Logic, vol.~20, Birkh\"auser, Basel, 2001, pp.~33--41.
+
+\end{thebibliography}
+
+\end{document}

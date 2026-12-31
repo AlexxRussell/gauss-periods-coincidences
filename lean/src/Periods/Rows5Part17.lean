@@ -1,0 +1,106 @@
+module
+
+public import Periods.Run
+
+@[expose] public section
+namespace Periods.Rows5
+
+theorem b1632 : Piece 535788931 11 5 1 2048 194528156 47005356 1106820082360 := by unfold Piece; decide +kernel
+theorem b1633 : Piece 535788931 11 5 1 2048 47005356 2013653 1122817121927 := by unfold Piece; decide +kernel
+theorem b1634 : Piece 535788931 11 5 1 2048 2013653 314970670 1089330627455 := by unfold Piece; decide +kernel
+theorem b1635 : Piece 535788931 11 5 1 2048 314970670 529555815 1090210906502 := by unfold Piece; decide +kernel
+theorem b1636 : Piece 535788931 11 5 1 2048 529555815 322836511 1106077392549 := by unfold Piece; decide +kernel
+theorem b1637 : Piece 535788931 11 5 1 2048 322836511 43950490 1104195993892 := by unfold Piece; decide +kernel
+theorem b1638 : Piece 535788931 11 5 1 2048 43950490 13862754 1099406817958 := by unfold Piece; decide +kernel
+theorem b1639 : Piece 535788931 11 5 1 2048 13862754 42662956 1107083311423 := by unfold Piece; decide +kernel
+theorem b1640 : Piece 535788931 11 5 1 2048 42662956 130059337 1092127634933 := by unfold Piece; decide +kernel
+theorem b1641 : Piece 535788931 11 5 1 2048 130059337 469985996 1088713388818 := by unfold Piece; decide +kernel
+theorem b1642 : Piece 535788931 11 5 1 2048 469985996 426619817 1090745525959 := by unfold Piece; decide +kernel
+theorem b1643 : Piece 535788931 11 5 1 2048 426619817 164091169 1106055667542 := by unfold Piece; decide +kernel
+theorem b1644 : Piece 535788931 11 5 1 2048 164091169 93168574 1093001104415 := by unfold Piece; decide +kernel
+theorem b1645 : Piece 535788931 11 5 1 2048 93168574 441717836 1090856659923 := by unfold Piece; decide +kernel
+theorem b1646 : Piece 535788931 11 5 1 2048 441717836 496706572 1086648128435 := by unfold Piece; decide +kernel
+theorem b1647 : Piece 535788931 11 5 1 2048 496706572 349614283 1106295483594 := by unfold Piece; decide +kernel
+theorem b1648 : Piece 535788931 11 5 1 2048 349614283 412466631 1090091614546 := by unfold Piece; decide +kernel
+theorem b1649 : Piece 535788931 11 5 1 2048 412466631 411144981 1094287172468 := by unfold Piece; decide +kernel
+theorem b1650 : Piece 535788931 11 5 1 2048 411144981 535513439 1104366065747 := by unfold Piece; decide +kernel
+theorem b1651 : Piece 535788931 11 5 1 2048 535513439 285433110 1106709221685 := by unfold Piece; decide +kernel
+theorem b1652 : Piece 535788931 11 5 1 2048 285433110 507626123 1115981098307 := by unfold Piece; decide +kernel
+theorem b1653 : Piece 535788931 11 5 1 2048 507626123 503323507 1120443120608 := by unfold Piece; decide +kernel
+theorem b1654 : Piece 535788931 11 5 1 2048 503323507 480734997 1089574516225 := by unfold Piece; decide +kernel
+theorem b1655 : Piece 535788931 11 5 1 2048 480734997 285956340 1105514951245 := by unfold Piece; decide +kernel
+theorem b1656 : Piece 535788931 11 5 1 2048 285956340 319778854 1109957306464 := by unfold Piece; decide +kernel
+theorem b1657 : Piece 535788931 11 5 1 2048 319778854 113974405 1103980661224 := by unfold Piece; decide +kernel
+theorem b1658 : Piece 535788931 11 5 1 2048 113974405 352079440 1099949180492 := by unfold Piece; decide +kernel
+theorem b1659 : Piece 535788931 11 5 1 2048 352079440 247358187 1085996257304 := by unfold Piece; decide +kernel
+theorem b1660 : Piece 535788931 11 5 1 2048 247358187 490053966 1090700990671 := by unfold Piece; decide +kernel
+theorem b1661 : Piece 535788931 11 5 1 2048 490053966 176308652 1087986198242 := by unfold Piece; decide +kernel
+theorem b1662 : Piece 535788931 11 5 1 2048 176308652 457619055 1097573966705 := by unfold Piece; decide +kernel
+theorem b1663 : Piece 535788931 11 5 1 2048 457619055 467810630 1098408436385 := by unfold Piece; decide +kernel
+theorem b1664 : Piece 535788931 11 5 1 2048 467810630 409824345 1100319347420 := by unfold Piece; decide +kernel
+theorem b1665 : Piece 535788931 11 5 1 2048 409824345 298531490 1092827651282 := by unfold Piece; decide +kernel
+theorem b1666 : Piece 535788931 11 5 1 2048 298531490 396721599 1099058346112 := by unfold Piece; decide +kernel
+theorem b1667 : Piece 535788931 11 5 1 2048 396721599 201604364 1105508261205 := by unfold Piece; decide +kernel
+theorem b1668 : Piece 535788931 11 5 1 2048 201604364 349086696 1101560657715 := by unfold Piece; decide +kernel
+theorem b1669 : Piece 535788931 11 5 1 2048 349086696 179772412 1094119367528 := by unfold Piece; decide +kernel
+theorem b1670 : Piece 535788931 11 5 1 2048 179772412 255431986 1097834128663 := by unfold Piece; decide +kernel
+theorem b1671 : Piece 535788931 11 5 1 2048 255431986 342111400 1106707613658 := by unfold Piece; decide +kernel
+theorem b1672 : Piece 535788931 11 5 1 2048 342111400 496486907 1096361671569 := by unfold Piece; decide +kernel
+theorem b1673 : Piece 535788931 11 5 1 2048 496486907 436461691 1088931217701 := by unfold Piece; decide +kernel
+theorem b1674 : Piece 535788931 11 5 1 2048 436461691 342426087 1104212029172 := by unfold Piece; decide +kernel
+theorem b1675 : Piece 535788931 11 5 1 2048 342426087 210024788 1093206511270 := by unfold Piece; decide +kernel
+theorem b1676 : Piece 535788931 11 5 1 2048 210024788 441459046 1097798175225 := by unfold Piece; decide +kernel
+theorem b1677 : Piece 535788931 11 5 1 2048 441459046 96206950 1084455808397 := by unfold Piece; decide +kernel
+theorem b1678 : Piece 535788931 11 5 1 2048 96206950 471239332 1100783869054 := by unfold Piece; decide +kernel
+theorem b1679 : Piece 535788931 11 5 1 2048 471239332 205318759 1104306446349 := by unfold Piece; decide +kernel
+theorem b1680 : Piece 535788931 11 5 1 2048 205318759 437605461 1107339739612 := by unfold Piece; decide +kernel
+theorem b1681 : Piece 535788931 11 5 1 2048 437605461 245278877 1102343805194 := by unfold Piece; decide +kernel
+theorem b1682 : Piece 535788931 11 5 1 2048 245278877 387785423 1088490982591 := by unfold Piece; decide +kernel
+theorem b1683 : Piece 535788931 11 5 1 2048 387785423 268806460 1111159718445 := by unfold Piece; decide +kernel
+theorem b1684 : Piece 535788931 11 5 1 2048 268806460 67319731 1110570068798 := by unfold Piece; decide +kernel
+theorem b1685 : Piece 535788931 11 5 1 2048 67319731 95417354 1093047246445 := by unfold Piece; decide +kernel
+theorem b1686 : Piece 535788931 11 5 1 2048 95417354 79303006 1101821205707 := by unfold Piece; decide +kernel
+theorem b1687 : Piece 535788931 11 5 1 2048 79303006 529684003 1112494742010 := by unfold Piece; decide +kernel
+theorem b1688 : Piece 535788931 11 5 1 2048 529684003 256343689 1078188460898 := by unfold Piece; decide +kernel
+theorem b1689 : Piece 535788931 11 5 1 2048 256343689 50669512 1090574032343 := by unfold Piece; decide +kernel
+theorem b1690 : Piece 535788931 11 5 1 2048 50669512 36664489 1089266791091 := by unfold Piece; decide +kernel
+theorem b1691 : Piece 535788931 11 5 1 2048 36664489 349415015 1095032957884 := by unfold Piece; decide +kernel
+theorem b1692 : Piece 535788931 11 5 1 2048 349415015 108294135 1093360790461 := by unfold Piece; decide +kernel
+theorem b1693 : Piece 535788931 11 5 1 2048 108294135 513232078 1111045545296 := by unfold Piece; decide +kernel
+theorem b1694 : Piece 535788931 11 5 1 2048 513232078 16756443 1094553796264 := by unfold Piece; decide +kernel
+theorem b1695 : Piece 535788931 11 5 1 2048 16756443 72195817 1094110906770 := by unfold Piece; decide +kernel
+theorem b1696 : Piece 535788931 11 5 1 2048 72195817 503628481 1091668478976 := by unfold Piece; decide +kernel
+theorem b1697 : Piece 535788931 11 5 1 2048 503628481 513211649 1082134779236 := by unfold Piece; decide +kernel
+theorem b1698 : Piece 535788931 11 5 1 2048 513211649 96009236 1091828209561 := by unfold Piece; decide +kernel
+theorem b1699 : Piece 535788931 11 5 1 2048 96009236 168991663 1100829175805 := by unfold Piece; decide +kernel
+theorem b1700 : Piece 535788931 11 5 1 2048 168991663 208587208 1110597089921 := by unfold Piece; decide +kernel
+theorem b1701 : Piece 535788931 11 5 1 2048 208587208 351999603 1097540420516 := by unfold Piece; decide +kernel
+theorem b1702 : Piece 535788931 11 5 1 2048 351999603 9402556 1103455668199 := by unfold Piece; decide +kernel
+theorem b1703 : Piece 535788931 11 5 1 2048 9402556 490634218 1115642512675 := by unfold Piece; decide +kernel
+theorem b1704 : Piece 535788931 11 5 1 2048 490634218 123825326 1098231002244 := by unfold Piece; decide +kernel
+theorem b1705 : Piece 535788931 11 5 1 2048 123825326 230667517 1080510251661 := by unfold Piece; decide +kernel
+theorem b1706 : Piece 535788931 11 5 1 2048 230667517 102506953 1093637921131 := by unfold Piece; decide +kernel
+theorem b1707 : Piece 535788931 11 5 1 2048 102506953 167227138 1103442439211 := by unfold Piece; decide +kernel
+theorem b1708 : Piece 535788931 11 5 1 2048 167227138 425966952 1108115119828 := by unfold Piece; decide +kernel
+theorem b1709 : Piece 535788931 11 5 1 2048 425966952 289739496 1085145079706 := by unfold Piece; decide +kernel
+theorem b1710 : Piece 535788931 11 5 1 2048 289739496 248116274 1097958538167 := by unfold Piece; decide +kernel
+theorem b1711 : Piece 535788931 11 5 1 2048 248116274 320065734 1077083778591 := by unfold Piece; decide +kernel
+theorem b1712 : Piece 535788931 11 5 1 2048 320065734 341499873 1086658573555 := by unfold Piece; decide +kernel
+theorem b1713 : Piece 535788931 11 5 1 2048 341499873 322064103 1095941029699 := by unfold Piece; decide +kernel
+theorem b1714 : Piece 535788931 11 5 1 2048 322064103 119694597 1105777769168 := by unfold Piece; decide +kernel
+theorem b1715 : Piece 535788931 11 5 1 2048 119694597 60911592 1095270099154 := by unfold Piece; decide +kernel
+theorem b1716 : Piece 535788931 11 5 1 2048 60911592 435164235 1092291578343 := by unfold Piece; decide +kernel
+theorem b1717 : Piece 535788931 11 5 1 2048 435164235 468815063 1099900603182 := by unfold Piece; decide +kernel
+theorem b1718 : Piece 535788931 11 5 1 2048 468815063 490887840 1089269514077 := by unfold Piece; decide +kernel
+theorem b1719 : Piece 535788931 11 5 1 2048 490887840 67781459 1086394518152 := by unfold Piece; decide +kernel
+theorem b1720 : Piece 535788931 11 5 1 2048 67781459 132423969 1088666691860 := by unfold Piece; decide +kernel
+theorem b1721 : Piece 535788931 11 5 1 2048 132423969 134614589 1086169790972 := by unfold Piece; decide +kernel
+theorem b1722 : Piece 535788931 11 5 1 2048 134614589 480344963 1108034253017 := by unfold Piece; decide +kernel
+theorem b1723 : Piece 535788931 11 5 1 2048 480344963 320796599 1098807049107 := by unfold Piece; decide +kernel
+theorem b1724 : Piece 535788931 11 5 1 2048 320796599 466288674 1106581959542 := by unfold Piece; decide +kernel
+theorem b1725 : Piece 535788931 11 5 1 2048 466288674 237774160 1090824658889 := by unfold Piece; decide +kernel
+theorem b1726 : Piece 535788931 11 5 1 2048 237774160 351221504 1102062437575 := by unfold Piece; decide +kernel
+theorem b1727 : Piece 535788931 11 5 1 2048 351221504 187978843 1089961167438 := by unfold Piece; decide +kernel
+
+end Periods.Rows5
+end
